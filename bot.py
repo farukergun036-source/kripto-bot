@@ -1,6 +1,8 @@
 import os
 import subprocess
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 # Kütüphane eksikse sunucunun kendi kendine otomatik indirmesini sağlayan sistem
 try:
@@ -9,9 +11,6 @@ except ImportError:
     print("Telebot kütüphanesi eksik, otomatik yükleniyor...")
     subprocess.check_call([sys.executable, "-m", "pip", "install", "pyTelegramBotAPI"])
     import telebot
-
-from http.server import BaseHTTPRequestHandler, HTTPServer
-import threading
 
 # Senin gerçek tokenin Faruk
 API_TOKEN = '8933811950:AAFBkv8Y6D8ZX_m4yOhfFSA3xJm1MQtNDzo'
@@ -35,4 +34,12 @@ if __name__ == '__main__':
     threading.Thread(target=run_web_server, daemon=True).start()
     
     print("CryptoRadar VIP Motoru başarıyla tetiklendi...")
+    
+    # Botun kanala doğrudan ilk sinyal köprüsünü atmasını sağlayan satır
+    try:
+        bot.send_message('-3795596175', '🚀 CryptoRadar VIP Sinyal Motoru Başarıyla Bağlandı!')
+        print("Kanala test mesajı başarıyla gönderildi.")
+    except Exception as e:
+        print(f"Mesaj gönderme hatası: {e}")
+        
     bot.infinity_polling()
