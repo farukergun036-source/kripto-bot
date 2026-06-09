@@ -1,9 +1,19 @@
 import os
-import telebot
+import subprocess
+import sys
+
+# Kütüphane eksikse sunucunun kendi kendine otomatik indirmesini sağlayan sistem
+try:
+    import telebot
+except ImportError:
+    print("Telebot kütüphanesi eksik, otomatik yükleniyor...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "pyTelegramBotAPI"])
+    import telebot
+
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import threading
 
-# Senin gerçek tokenin Faruk, burayı sabitledik.
+# Senin gerçek tokenin Faruk
 API_TOKEN = '8835436369:AAH-xU1QoAInCh_BsJusoZX0AbKUr31LeUQ' 
 
 bot = telebot.TeleBot(API_TOKEN)
