@@ -14,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import threading
 
 # Senin gerçek tokenin Faruk
-API_TOKEN = '8835436369:AAH-xU1QoAInCh_BsJusoZX0AbKUr31LeUQ' 
+API_TOKEN = '8933811950:AAFBkv8Y6D8ZX_m4yOhfFSA3xJm1MQtNDzo'
 
 bot = telebot.TeleBot(API_TOKEN)
 
